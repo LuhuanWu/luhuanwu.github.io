@@ -38,8 +38,14 @@ ninja.data = [{
           section: "News",},{id: "news-attending-the-methodological-advances-in-molecular-sampling-workshop-at-the-flatiron-institute-in-new-york-hit-me-up-if-you-want-to-chat",
           title: 'Attending the Methodological Advances in Molecular Sampling workshop at the Flatiron Institute in...',
           description: "",
-          section: "News",},{id: "news-talk-at-the-siam-imaging-science-minisymposium-posterior-sampling-with-generative-models",
-          title: 'Talk at the SIAM Imaging Science minisymposium “Posterior Sampling with Generative Models”.',
+          section: "News",},{id: "news-talk-at-the-siam-imaging-science-minisymposium-posterior-sampling-with-generative-models-in-salt-lake-city",
+          title: 'Talk at the SIAM Imaging Science minisymposium “Posterior Sampling with Generative Models” in...',
+          description: "",
+          section: "News",},{id: "news-presenting-embedopt-at-neurips-in-atlanta-hit-me-up-if-you-want-to-chat",
+          title: 'Presenting EmbedOpt at NeurIPS in Atlanta. Hit me up if you want to...',
+          description: "",
+          section: "News",},{id: "news-talk-at-the-fast-and-the-curious-winter-workshop-at-the-university-of-florida",
+          title: 'Talk at The Fast and The Curious Winter Workshop at the University of...',
           description: "",
           section: "News",},{id: "projects-project-1",
           title: 'project 1',
@@ -99,6 +105,13 @@ ninja.data = [{
         section: 'Socials',
         handler: () => {
           window.open("https://github.com/LuhuanWu", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/luhuan-wu-575060131", "_blank");
         },
       },{
         id: 'social-scholar',
