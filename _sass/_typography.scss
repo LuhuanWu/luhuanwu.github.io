@@ -1,16 +1,19 @@
 /*******************************************************************************
- * Typography — an elegant, readable vintage pairing:
- *   Body     : Lora      (warm book serif with a tall x-height — reads clearly)
- *   Headings : Fraunces  (characterful old-style display serif)
- * To try a different pairing, change these two stacks and the `family=` list in
- * `_config.yml` (site.third_party_libraries.google_fonts.url.fonts).
+ * Inter throughout: hierarchy comes from size and weight, not text color.
+ * The font is loaded through google_fonts in _config.yml. Keep system fallbacks
+ * so the page remains readable while the webfont loads or if it is unavailable.
  ******************************************************************************/
 
-$font-body: "Lora", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-$font-head: "Fraunces", "Lora", Georgia, "Times New Roman", serif;
+$font-body:
+  "Inter",
+  -apple-system,
+  BlinkMacSystemFont,
+  "Segoe UI",
+  sans-serif;
 
 body {
   font-family: $font-body;
+  font-weight: 400;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
@@ -25,26 +28,25 @@ h6,
 .post-title,
 .al-name,
 .navbar-brand {
-  font-family: $font-head;
-}
-
-// Comfortable reading measure for the content column.
-.al-content {
-  font-size: 1.08rem;
-  line-height: 1.72;
-}
-
-// Inline highlight — brown accent (antique-gold in dark mode) for key phrases.
-.hl {
-  color: var(--global-theme-color);
-}
-
-// Selected papers: set the title in the heading face so it reads distinctly
-// from the (Lora) author list below it.
-.publications ol.bibliography li .title {
-  font-family: $font-head;
-  font-size: 1.14rem;
+  font-family: $font-body;
   font-weight: 600;
-  line-height: 1.35;
-  margin-bottom: 0.15rem;
+}
+
+.al-content {
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+// Legacy inline emphasis remains monochrome, wherever it is still used.
+.hl {
+  color: var(--global-text-color);
+  font-weight: 600;
+}
+
+.publications ol.bibliography li .title {
+  font-family: $font-body;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 0.35rem;
 }

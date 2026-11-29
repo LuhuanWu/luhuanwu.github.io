@@ -1,30 +1,62 @@
 /*******************************************************************************
- * Single-page academic home layout. Three columns:
- *   left   — photo, name, affiliation, social links (sticky)
- *   middle — stacked content sections
- *   right  — section-jump navigation (sticky)
- * Minimal & elegant. DOM order is sidebar → nav → content so that when the grid
- * collapses to one column on small screens, the photo and nav stay on top.
+ * Single-page academic home: fixed desktop profile and one reading column.
+ * Inter and a single text color provide hierarchy through size, weight and space.
+ * Only the top rule, square accents and hiring panel use theme-specific colors.
+ * On small screens the profile and section navigation stack above the content.
  ******************************************************************************/
 
 html {
   scroll-behavior: smooth;
-  // NOTE: the anchor-jump offset is handled solely by `scroll-margin-top` on the
-  // section headings (see `.al-content h2`). Do NOT also add `scroll-padding-top`
-  // here — the two stack, pushing headings below the scroll-spy line and leaving
-  // the previous nav item highlighted (off-by-one).
+  // Do not add scroll-padding-top: it would double the headings' anchor offset.
+}
+
+.al-home,
+footer.sticky-bottom .al-footer-grid {
+  display: grid;
+  grid-template-columns: 244px minmax(0, 1fr);
+  gap: 3rem;
+}
+
+// A fixed canvas-colored band keeps scrolling text clear of the top accents.
+.al-top-rule {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  padding: 3rem 0 1rem;
+  background: var(--global-bg-color);
+  pointer-events: none;
+}
+
+.al-top-rule-line {
+  position: relative;
+  height: 3px;
+  background: var(--home-rule-color);
+
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: -6px;
+    width: 16px;
+    height: 16px;
+    background: var(--home-accent-color);
+    box-shadow: 0 0 0 6px var(--global-bg-color);
+  }
 }
 
 .al-home {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 4rem;
-  // NOTE: do not set `align-items: start` here. The columns must stretch to the
-  // full grid-row height so the sticky sidebar has room to travel; a cell sized
-  // only to its own content gives `position: sticky` nothing to stick to.
   align-items: stretch;
-  margin-top: 1.5rem;
+  position: relative;
+  padding-top: 1.75rem;
   margin-bottom: 2rem;
+  // Reserve the original rule's space; the visible rule now lives in a fixed band.
+  border-top: 3px solid transparent;
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid var(--global-text-color);
+    outline-offset: 4px;
+  }
 }
 
 .al-sidebar {
@@ -35,113 +67,137 @@ html {
 .al-content {
   grid-column: 2;
   grid-row: 1;
+  min-width: 0;
 }
 
-/* ---- Sidebar ---------------------------------------------------------- */
+/* ---- Profile ---------------------------------------------------------- */
 
 .al-sidebar-inner {
-  position: sticky;
-  top: 2rem;
+  // Keep the profile still from the first scroll, including at the page bottom.
+  // Independent scrolling keeps all links reachable on short desktop windows.
+  position: fixed;
+  top: 5rem;
+  bottom: 2rem;
+  width: 244px;
+  overflow-y: auto;
+  scrollbar-width: thin;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
+  align-items: flex-start;
+  text-align: left;
+
+  > * {
+    flex-shrink: 0;
+  }
+
+  figure {
+    margin: 0;
+  }
 }
 
 .al-photo {
-  width: 100%;
-  max-width: 220px;
+  width: 196px;
+  max-width: 100%;
   height: auto;
-  aspect-ratio: 50 / 57;
+  aspect-ratio: 7 / 8;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 25%;
 }
 
 .al-name {
-  font-size: 1.5rem;
+  font-size: 1.8125rem;
   font-weight: 600;
-  letter-spacing: 0.01em;
-  margin: 1.1rem 0 0.2rem;
+  letter-spacing: -0.035em;
+  margin: 1.35rem 0 0.65rem;
 }
 
 .al-affil {
-  font-size: 0.85rem;
-  line-height: 1.4;
-  color: var(--global-text-color-light);
-  margin-bottom: 0.85rem;
+  font-size: 0.8125rem;
+  line-height: 1.75;
+
+  p {
+    margin: 0;
+  }
 }
 
 .al-social {
-  font-size: 1.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.15rem;
+  margin-top: 1.4rem;
+  font-size: 1.125rem;
+
   a {
-    margin: 0 0.35rem;
-    color: var(--global-text-color-light);
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    color: var(--global-text-color);
+    text-decoration: none;
+
     &:hover {
-      color: var(--global-theme-color);
+      color: var(--global-text-color);
+      text-decoration: none;
     }
   }
 }
 
-/* ---- Section navigation (in-page table of contents) ------------------- */
+/* ---- Section navigation and theme control ----------------------------- */
 
 .al-toc {
   width: 100%;
-  margin-top: 1.5rem;
-  padding-top: 1.1rem;
-  border-top: 1px solid var(--global-divider-color);
+  margin-top: 2rem;
 
   a {
     display: block;
-    padding: 0.35rem 0 0.35rem 0.85rem;
-    text-align: left;
-    font-size: 0.9rem;
-    letter-spacing: 0.01em;
-    color: var(--global-text-color-light);
-    border-left: 2px solid transparent;
-    transition:
-      color 0.15s ease,
-      border-color 0.15s ease;
+    position: relative;
+    padding: 0.65rem 0 0.65rem 1.125rem;
+    font-size: 0.875rem;
+    color: var(--global-text-color);
+    text-decoration: none;
 
     &:hover {
-      color: var(--global-theme-color);
-      text-decoration: none;
+      text-decoration: underline;
+      text-underline-offset: 4px;
     }
+
     &.active {
-      color: var(--global-theme-color);
-      border-left-color: var(--global-theme-color);
-      font-weight: 500;
+      font-weight: 600;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 1rem;
+        width: 7px;
+        height: 7px;
+        background: var(--home-accent-color);
+      }
     }
   }
 }
 
-/* ---- Theme toggle (below the section nav, left-aligned to it) ---------- */
-
 .al-theme-toggle {
-  width: 100%;
-  margin-top: 0.5rem;
-  display: flex;
-  justify-content: flex-start;
-  // Align the icon with the nav labels, which inset their text by a 2px border
-  // plus 0.85rem of padding. We mirror that box model rather than using
-  // calc(0.85rem + 2px): the production CSS minifier strips the spaces around
-  // the "+", producing invalid calc() that the browser ignores (which shifted
-  // the icon left on the deployed site only).
-  border-left: 2px solid transparent;
-  padding-left: 0.85rem;
+  margin-top: 1.5rem;
 
   button {
-    font-size: 1.1rem;
-    line-height: 1;
-    color: var(--global-text-color-light);
-    &:hover {
-      color: var(--global-theme-color);
-    }
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.25rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--global-text-color);
+    font: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
   }
 
-  // Neutralize the navbar-specific padding baked into these icon ids upstream.
-  // `!important` is needed because the theme sets per-state padding with a
-  // higher-specificity `html[data-theme-setting=…] #light-toggle-…` selector,
-  // which otherwise shifts the icon each time you toggle.
+  i {
+    font-size: 1.125rem;
+  }
+
+  // Neutralize the upstream navbar-specific icon padding in every theme state.
   #light-toggle-system,
   #light-toggle-dark,
   #light-toggle-light {
@@ -149,20 +205,15 @@ html {
   }
 }
 
-/* ---- Content ---------------------------------------------------------- */
+/* ---- Reading column --------------------------------------------------- */
 
 .al-content {
-  min-width: 0; // let long content shrink instead of overflowing the grid
-
-  // Uniform spacing before every section heading; the first one starts flush.
   h2 {
-    margin-top: 3rem;
-    margin-bottom: 1.1rem;
-    scroll-margin-top: 2rem;
-    font-size: 1.45rem;
+    margin: 3rem 0 1.3rem;
+    scroll-margin-top: 5rem;
+    font-size: 1.5rem;
     font-weight: 600;
-    padding-bottom: 0.4rem;
-    border-bottom: 1px solid var(--global-divider-color);
+    letter-spacing: -0.025em;
   }
 
   h2:first-child {
@@ -170,54 +221,163 @@ html {
   }
 
   p {
+    margin-bottom: 1.25rem;
+    line-height: 1.8;
+  }
+
+  a:not(.btn) {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+.al-hiring {
+  margin-top: 1.75rem;
+  padding: 1.2rem 1.3rem;
+  background: var(--home-hiring-bg);
+  font-size: 0.8125rem;
+
+  .al-hiring-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.45rem;
+    font-size: inherit;
+    font-weight: 600;
+
+    &::before {
+      content: "";
+      flex-shrink: 0;
+      width: 8px;
+      height: 8px;
+      background: var(--home-accent-color);
+    }
+  }
+
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.al-content .news {
+  tr.is-past {
+    th,
+    td,
+    a,
+    a:hover {
+      color: var(--home-past-news-color);
+    }
+  }
+
+  th,
+  td {
+    color: var(--global-text-color);
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+  }
+
+  th {
+    white-space: nowrap;
+    vertical-align: baseline;
+    padding-right: 1.25rem;
+    font-weight: 500;
+  }
+}
+
+.al-content .publications {
+  margin-top: 0;
+
+  ol.bibliography li {
+    margin-bottom: 1.75rem;
+    font-size: 0.875rem;
+    line-height: 1.7;
+
+    .author a {
+      border-bottom: 0;
+    }
+
+    .links a.btn {
+      border: 0;
+      padding: 0.2rem 0;
+      margin: 0 1rem 0 0;
+      font-size: 0.75rem;
+      text-transform: none;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      box-shadow: none;
+    }
+  }
+}
+
+footer.sticky-bottom {
+  border-top: 0;
+  font-size: 0.75rem;
+
+  // Keep footer text out from under the fixed desktop profile.
+  .al-footer-grid .al-footer-content {
+    grid-column: 2;
+    text-align: left;
+    // Leave room for the fixed back-to-top button on narrow windows.
+    padding-right: 3.5rem;
+  }
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+/* Keep navigation visible without inner scrolling at normal laptop heights. */
+@media (min-width: 769px) and (max-height: 760px) {
+  .al-photo {
+    width: 120px;
+  }
+
+  .al-name {
+    font-size: 1.625rem;
+    margin: 0.75rem 0 0.4rem;
+  }
+
+  .al-affil {
+    font-size: 0.75rem;
     line-height: 1.6;
   }
-}
 
-/* ---- News ------------------------------------------------------------- */
+  .al-social {
+    margin-top: 0.75rem;
+  }
 
-// Keep the date on one line (e.g. "Aug 10–11, 2026") and top-align it.
-.al-content .news th {
-  white-space: nowrap;
-  vertical-align: baseline;
-  padding-right: 1rem;
-  color: var(--global-text-color-light);
-  font-weight: 500;
-}
+  .al-toc {
+    margin-top: 1rem;
 
-/* ---- Research themes -------------------------------------------------- */
+    a {
+      padding-top: 0.4rem;
+      padding-bottom: 0.4rem;
 
-.al-themes {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-
-  .al-theme {
-    h3 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin: 0 0 0.3rem;
+      &.active::before {
+        top: 0.75rem;
+      }
     }
-    p {
-      margin: 0;
-      color: var(--global-text-color);
-      line-height: 1.55;
-    }
+  }
+
+  .al-theme-toggle {
+    margin-top: 0.75rem;
   }
 }
 
-/* ---- Responsive: stack on small screens ------------------------------- */
+/* ---- Mobile ----------------------------------------------------------- */
 
 @media (max-width: 768px) {
-  .al-home {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  footer.sticky-bottom .al-footer-grid {
+    display: block;
   }
 
-  // Single column: photo/nav on top, content below.
-  .al-sidebar {
-    grid-column: 1;
-    grid-row: 1;
+  .al-home {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
   }
 
   .al-content {
@@ -228,31 +388,35 @@ html {
   .al-sidebar-inner {
     position: static;
     top: auto;
+    bottom: auto;
+    width: 100%;
+    overflow: visible;
   }
 
   .al-photo {
-    max-width: 200px;
+    width: 160px;
   }
 
   .al-toc {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.25rem 1rem;
-
-    a {
-      padding: 0.25rem 0;
-      border-left: none;
-      &.active {
-        border-left: none;
-      }
-    }
+    gap: 0.25rem 1.25rem;
+    margin-top: 1.5rem;
   }
 
-  // Center the toggle with the stacked mobile layout instead of left-aligning.
   .al-theme-toggle {
-    justify-content: center;
-    border-left: none;
-    padding-left: 0;
+    margin-top: 0.5rem;
+  }
+
+  .al-content .news th {
+    white-space: normal;
+    min-width: 6.5rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }

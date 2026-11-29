@@ -2,6 +2,7 @@
 layout: post
 date: 2026-10-22 09:00:00-0400
 display_date: "Oct 22–23, 2026"
+event_end: "2026-10-23"
 inline: true
 related_posts: false
 ---

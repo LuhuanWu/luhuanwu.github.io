@@ -6,20 +6,24 @@
 
 :root {
   color-scheme: light;
-  // Vintage palette: cream off-white background, deep walnut-brown accent.
-  --global-bg-color: #f6f1e8;
-  --global-code-bg-color: rgba(111, 74, 47, 0.06);
-  --global-text-color: #2f2820;
-  --global-text-color-light: #857a68;
-  --global-theme-color: #6f4a2f;
-  --global-hover-color: #6f4a2f;
-  --global-hover-text-color: #f6f1e8;
-  --global-footer-bg-color: #{$grey-color-dark};
-  --global-footer-text-color: #{$grey-color-light};
-  --global-footer-link-color: #{$white-color};
-  --global-distill-app-color: #{$grey-color};
-  --global-divider-color: rgba(60, 42, 26, 0.14);
-  --global-card-bg-color: #fbf7ef;
+  // White canvas, one ink color; blue and brown are reserved for decoration.
+  --global-bg-color: #fff;
+  --global-code-bg-color: rgba(23, 32, 51, 0.05);
+  --global-text-color: #172033;
+  --global-text-color-light: #172033;
+  --global-theme-color: #172033;
+  --global-hover-color: #172033;
+  --global-hover-text-color: #fff;
+  --global-footer-bg-color: #fff;
+  --global-footer-text-color: #172033;
+  --global-footer-link-color: #172033;
+  --global-distill-app-color: #172033;
+  --global-divider-color: rgba(23, 32, 51, 0.14);
+  --global-card-bg-color: #f3f5fa;
+  --home-rule-color: #002fa7;
+  --home-accent-color: #a45c32;
+  --home-hiring-bg: #f3f5fa;
+  --home-past-news-color: #6b7280;
   --global-highlight-color: #{$red-color-dark};
   --global-back-to-top-bg-color: rgba(
     #{color.channel($black-color, "red", $space: rgb)},
@@ -28,8 +32,8 @@
     0.4
   );
   --global-back-to-top-text-color: #{$white-color};
-  --global-newsletter-bg-color: #fbf7ef;
-  --global-newsletter-text-color: #2f2820;
+  --global-newsletter-bg-color: #f3f5fa;
+  --global-newsletter-text-color: #172033;
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
@@ -79,20 +83,24 @@
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  // Vintage dark: warm brown-black background, soft antique-gold accent.
-  --global-bg-color: #211b15;
-  --global-code-bg-color: rgba(205, 168, 110, 0.13);
-  --global-text-color: #e8dfce;
-  --global-text-color-light: #a3937d;
-  --global-theme-color: #cda86e;
-  --global-hover-color: #cda86e;
-  --global-hover-text-color: #211b15;
-  --global-footer-bg-color: #{$grey-color-light};
-  --global-footer-text-color: #{$grey-color-dark};
-  --global-footer-link-color: #{$black-color};
-  --global-distill-app-color: #{$grey-color-light};
-  --global-divider-color: rgba(232, 223, 206, 0.13);
-  --global-card-bg-color: #2a2219;
+  // Graphite canvas, soft-white text/rule, blue squares and a brown hiring panel.
+  --global-bg-color: #191b1f;
+  --global-code-bg-color: rgba(243, 244, 247, 0.08);
+  --global-text-color: #f3f4f7;
+  --global-text-color-light: #f3f4f7;
+  --global-theme-color: #f3f4f7;
+  --global-hover-color: #f3f4f7;
+  --global-hover-text-color: #191b1f;
+  --global-footer-bg-color: #191b1f;
+  --global-footer-text-color: #f3f4f7;
+  --global-footer-link-color: #f3f4f7;
+  --global-distill-app-color: #f3f4f7;
+  --global-divider-color: rgba(243, 244, 247, 0.14);
+  --global-card-bg-color: #382e2b;
+  --home-rule-color: #f3f4f7;
+  --home-accent-color: #7296ff;
+  --home-hiring-bg: #382e2b;
+  --home-past-news-color: #9ca3af;
   --global-back-to-top-bg-color: rgba(
     #{color.channel($white-color, "red", $space: rgb)},
     #{color.channel($white-color, "green", $space: rgb)},
@@ -100,8 +108,8 @@ html[data-theme="dark"] {
     0.5
   );
   --global-back-to-top-text-color: #{$black-color};
-  --global-newsletter-bg-color: #{$grey-color-light};
-  --global-newsletter-text-color: #{$grey-color-dark};
+  --global-newsletter-bg-color: #382e2b;
+  --global-newsletter-text-color: #f3f4f7;
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;

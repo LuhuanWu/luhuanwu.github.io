@@ -14,8 +14,15 @@
         {% else %}
           {% assign news_limit = news_size %}
         {% endif %}
+        {% assign today = 'now' | date: '%Y-%m-%d' %}
         {% for item in news limit: news_limit %}
-          <tr>
+          {% assign event_end = item.event_end | default: item.date | date: '%Y-%m-%d' %}
+          <tr
+            data-event-end="{{ event_end }}"
+            {% if event_end < today %}
+              class="is-past"
+            {% endif %}
+          >
             <th scope="row" style="width: 20%">
               {%- if item.display_date -%}
                 {{ item.display_date }}
@@ -34,6 +41,7 @@
         {% endfor %}
       </table>
     </div>
+    <script defer src="{{ '/assets/js/news.js' | relative_url | bust_file_cache }}"></script>
   {% else %}
     <p>No news so far...</p>
   {% endif %}

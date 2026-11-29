@@ -23,8 +23,8 @@
       {% include newsletter.liquid %}
     {% endif %}
 
-    <div class="container">
-      {{ footer_contents }}
+    <div class="container{% if page.layout == 'about' %} al-footer-grid{% endif %}">
+      <div class="al-footer-content">{{ footer_contents }}</div>
     </div>
   </footer>
 {% endif %}

@@ -1,6 +1,11 @@
 ---
 layout: default
 ---
+<div class="al-top-rule" aria-hidden="true">
+  <div class="container">
+    <div class="al-top-rule-line"></div>
+  </div>
+</div>
 <div class="al-home">
   <!-- Left column: photo, name, affiliation, social links -->
   <aside class="al-sidebar">
@@ -8,12 +13,13 @@ layout: default
       {% if page.profile.image %}
         {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
         {% if page.profile.image_circular %}
-          {% assign profile_image_class = 'al-photo img-fluid z-depth-1 rounded-circle' %}
+          {% assign profile_image_class = 'al-photo img-fluid rounded-circle' %}
         {% else %}
-          {% assign profile_image_class = 'al-photo img-fluid z-depth-1 rounded' %}
+          {% assign profile_image_class = 'al-photo img-fluid' %}
         {% endif %}
         {%
-          include figure.liquid loading="eager" path=profile_image_path class=profile_image_class alt=page.profile.image
+          include figure.liquid loading="eager" path=profile_image_path class=profile_image_class alt="Luhuan Wu"
+          sizes="196px"
           cache_bust=true
         %}
       {% endif %}
@@ -42,9 +48,8 @@ layout: default
       {% endif %}
 
       <!-- Section-jump navigation -->
-      <nav class="al-toc">
+      <nav class="al-toc" aria-label="Page sections">
         <a href="#about">About Me</a>
-        <a href="#research">Research Themes</a>
         {% if page.announcements and page.announcements.enabled %}
           <a href="#news">News</a>
         {% endif %}
@@ -55,10 +60,10 @@ layout: default
 
       {% if site.enable_darkmode %}
         <div class="al-theme-toggle">
-          <button id="light-toggle" title="Change theme">
-            <i class="ti ti-sun-moon" id="light-toggle-system"></i>
-            <i class="ti ti-moon-filled" id="light-toggle-dark"></i>
-            <i class="ti ti-sun-filled" id="light-toggle-light"></i>
+          <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme">
+            <i class="ti ti-sun-moon" id="light-toggle-system" aria-hidden="true"></i>
+            <i class="ti ti-moon-filled" id="light-toggle-dark" aria-hidden="true"></i>
+            <i class="ti ti-sun-filled" id="light-toggle-light" aria-hidden="true"></i>
           </button>
         </div>
       {% endif %}
@@ -106,8 +111,10 @@ layout: default
     function activate(link) {
       links.forEach(function (l) {
         l.classList.remove('active');
+        l.removeAttribute('aria-current');
       });
       link.classList.add('active');
+      link.setAttribute('aria-current', 'location');
     }
 
     links.forEach(function (l) {
